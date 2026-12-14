@@ -90,3 +90,20 @@ Data API as a signed out visitor, 2026-12-14:
 | Insert with `status: confirmed` | refused | 401 `42501` |
 | Read `bookings` | refused | 401 `42501` |
 | Read `shop_owners` | refused | 401 `42501` |
+
+## 4. Production
+
+2026-12-14, after the owner's go-ahead (critical rule 3), `aws amplifygen3 deploy -e production`:
+
+```text
+DeploymentID 1zxrtk260n created in Environment production!
+  ✓ Migrations applied in 22s (1 applied)
+  ✓ Deployment succeeded! (31s)
+  Visit:    https://onmyway.amplify.app
+✓ Backend READY on branch production: 1 migration applied (20261214055944_route_aware_booking_schema); /health answers 200 after 1s
+✓ https://onmyway.amplify.app answers 200 after 2s
+```
+
+Production has its own database. The same signed out checks were run there
+without creating rows: regulars read (15), `taken_slots()` empty, a past day 409,
+a visitor set status 401, bookings and shop owners unreadable (401).
