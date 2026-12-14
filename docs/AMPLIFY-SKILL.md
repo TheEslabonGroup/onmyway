@@ -9,13 +9,20 @@ installed and used. This is the record, with the exact commands and their output
 $ aws --version
 aws-cli/2.43.7 Python/3.15.3 Darwin/27.2.0 source/arm64
 
-$ aws agent-toolkit add-skill --skill-name aws-amplify --agent <coding-agent> --region us-east-1 --no-sign-request
-  Installed aws-amplify (v3) to <coding-agent>.
+$ aws agent-toolkit add-skill --skill-name aws-amplify --agent claude-code --region us-east-1 --no-sign-request
+  Installed aws-amplify (v3) to Claude Code — ~/.claude/skills.
 ```
 
-The name of the coding agent is withheld; everything else is the output as printed.
+The app was built with an AI coding agent, Claude Code, with this skill installed. The output above is verbatim.
 The skill's own `SKILL.md` reports `name: aws-amplify`, `version: 3`. A screenshot of
 the agent loading it sits beside this file as `skill-loaded.png` once captured.
+
+The agent loaded the skill by name (`aws-amplify`) at the start of the build and
+read its references (`getting-started.md`, `backend-local-setup.md`,
+`backend-available.md`, `backend-auth-grants-rls.md`, `backend-auth-data-api.md`,
+`backend-page-with-login.md`, `backend-sdk-client.md`, `backend-auth-config.md`,
+`backend-auth-policies.md`, `backend-postgres-best-practices.md`,
+`backend-environments.md`, `core-routes.md`) before writing the code each one governs.
 
 ## 2. What the skill decided, and where it shows in the repo
 

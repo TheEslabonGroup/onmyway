@@ -133,9 +133,10 @@ article lists what each piece uses.
 
 ## How it was built
 
-With the AWS Amplify skill from the AWS Agent Toolkit installed in the coding
-agent. [`docs/AMPLIFY-SKILL.md`](docs/AMPLIFY-SKILL.md) has the install output and
-every decision the skill made.
+With an AI coding agent, Claude Code, and the AWS Amplify skill from the AWS
+Agent Toolkit installed into it (`aws agent-toolkit add-skill --skill-name aws-amplify`).
+[`docs/AMPLIFY-SKILL.md`](docs/AMPLIFY-SKILL.md) has the install output and every
+decision the skill made.
 
 ## License
 
