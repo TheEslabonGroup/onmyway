@@ -149,7 +149,7 @@ export function Book() {
   return (
     <main id="main">
       <section className="hero">
-        <p className="kicker">{SHOP.name.toUpperCase()} · {SHOP.town.toUpperCase()}</p>
+        <FitText as="p" className="kicker" max={12} min={9} rows={[`${SHOP.name.toUpperCase()} · ${SHOP.town.toUpperCase()}`]} />
         <FitText
           as="h1"
           className="display"
@@ -362,7 +362,7 @@ function Confirmation(props: {
   return (
     <main id="main" className="done">
       <section className="hero">
-        <p className="kicker">REQUEST SENT · {SHOP.owner.toUpperCase()} CONFIRMS WITHIN A DAY</p>
+        <FitText as="p" className="kicker" max={12} min={9} rows={[`REQUEST SENT · ${SHOP.owner.toUpperCase()} CONFIRMS WITHIN A DAY`]} />
         <FitText
           as="h1"
           className="display"

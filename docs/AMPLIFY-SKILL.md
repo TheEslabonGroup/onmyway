@@ -42,8 +42,51 @@ read its references (`getting-started.md`, `backend-local-setup.md`,
 
 ## 3. Deploy log
 
-Filled in from the real terminal output on the first deploy:
+The first deploy, 2026-12-14, region us-east-2, as printed (account number removed):
 
 ```text
-(pending: `aws amplifygen3 deploy` output, including the Visit: line)
+$ aws amplifygen3 deploy
+Deploying to App "onmyway"
+→ App "onmyway" not found in account <account>; creating it...
+→ Creating IAM roles for "onmyway"...
+Waiting for IAM role to become available...
+→ Uploading files
+✓ Files uploaded in 0.5s
+IAM role still propagating; retrying in 2s (attempt 2/6)
+IAM role still propagating; retrying in 3s (attempt 3/6)
+DeploymentID 2isf0cpp3j created in Environment preview!
+  Visit:    URL Pending
+  Monitor:  https://us-east-2.console.aws.amazon.com/amplifygen3/apps/onmyway/deployments/preview/2isf0cpp3j
+The deployment URL will be shown once the deployment completes.
+  → Queued...
+  → In progress...
+  ✓ Migrations applied in 21s (1 applied)
+  ✓ Built in 3.8s
+  ✓ Deployed in 1.2s
+  ✓ Deployment succeeded! (28s)
+DeploymentID 2isf0cpp3j created in Environment preview!
+  Visit:    https://preview-nwht--onmyway.amplify.app
+  Monitor:  https://us-east-2.console.aws.amazon.com/amplifygen3/apps/onmyway/deployments/preview/2isf0cpp3j
+A new URL can take up to a minute to reach every edge location, so the first visitors may see intermittent errors. No action is needed.
+✓ Backend READY on branch source-upload: 1 migration applied (20261214055944_route_aware_booking_schema); /health answers 200
+✓ https://preview-nwht--onmyway.amplify.app answers 200 after 1s
+Warning: Security lint NOT run: row level security on the migrated tables was not checked.
+  Why: The lint runs psql in the local backend image, and this machine has no verified one for this app yet. The first db lint pulls the image once, and every deploy after it lints without a pull. To lint without a container, use a psql 16+ on this machine: set AWS_AMPLIFY_PSQL_BIN to its path, which every deploy reads, or pass --psql <path> to 'aws amplifygen3 db lint --env preview'.
+  Run it: aws amplifygen3 db lint --env preview
 ```
+
+The security lint the CLI mentions needs a local Postgres client or Docker, which
+this machine does not have. The same rules were checked instead against the live
+Data API as a signed out visitor, 2026-12-14:
+
+| Check | Expected | Got |
+|---|---|---|
+| Read `regulars` | 200, 15 rows | 200, 15 |
+| Call `taken_slots()` | day, slot, neighborhood only | `[{"day","slot","zone"}]` |
+| Request an open slot tomorrow | 201 | 201 |
+| Request the same slot again | refused | 409 `WRITE_CONFLICT` |
+| Request a regular's slot | refused | 409 `WRITE_CONFLICT` |
+| Request a past day | refused | 409 `WRITE_CONFLICT` |
+| Insert with `status: confirmed` | refused | 401 `42501` |
+| Read `bookings` | refused | 401 `42501` |
+| Read `shop_owners` | refused | 401 `42501` |

@@ -5,7 +5,7 @@ A customer picks their neighborhood and sees where the van already is that day.
 Times that sit on the van's existing route cost less, because nobody drives across
 town for them. The owner gets a tighter day and the customer gets a better price.
 
-Live: _pending first deploy_ · Demo video: _pending_ · Article: _pending_
+Live preview: https://preview-nwht--onmyway.amplify.app · Demo video: _pending_ · Article: _pending_
 
 Built for the AWS **Amplify Your Ideas** hackathon, category **Commercial Potential**
 (`#commercial-potential`).

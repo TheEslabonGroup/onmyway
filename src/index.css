@@ -76,7 +76,9 @@ button:disabled { cursor: not-allowed; }
 
 /* Display type: every row sized to the width it has (FitText) */
 .hero { padding: clamp(28px, 5vw, 64px) var(--gutter) clamp(20px, 3vw, 36px); text-align: center; }
-.kicker { margin: 0 0 18px; font: 600 12px/1.2 var(--mono); letter-spacing: .18em; color: var(--route-ink); }
+.kicker { margin: 0 0 18px; font: 600 12px/1.2 var(--mono); color: var(--route-ink); }
+.kicker .fit-row { letter-spacing: .18em; }
+.fit.kicker { margin: 0 0 18px; }
 .fit { margin: 0; display: block; width: 100%; }
 .fit-row { display: block; white-space: nowrap; text-align: center; }
 .fit-inner { display: inline-block; }
@@ -217,7 +219,7 @@ button:disabled { cursor: not-allowed; }
 /* Van board */
 .stats { display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: 10px; padding: 0 var(--gutter) 18px; }
 .stat { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 18px 20px; display: grid; gap: 8px; align-content: start; text-align: center; }
-.stat-value { font: 800 clamp(30px, 3.6vw, 52px)/1 var(--display); font-stretch: 78%; }
+.stat-value { white-space: nowrap; font: 800 clamp(30px, 3.6vw, 52px)/1 var(--display); font-stretch: 78%; }
 .stat-label { font: 600 11px/1.4 var(--mono); letter-spacing: .12em; color: var(--muted); }
 .stat-strong { background: var(--ink); border-color: var(--ink); color: var(--paper); }
 .stat-strong .stat-value { color: var(--route); }
@@ -249,6 +251,9 @@ button:disabled { cursor: not-allowed; }
 .done .steps { gap: 16px; }
 
 @media (max-width: 900px) {
+  /* The full ribbon needs about 800px on one line; below that the short one reads whole. */
+  .ribbon-wide { display: none; }
+  .ribbon-narrow { display: inline; }
   .work { grid-template-columns: minmax(0, 1fr); }
   .map-col { position: static; }
   .stats { grid-template-columns: 1fr 1fr; }
@@ -262,9 +267,8 @@ button:disabled { cursor: not-allowed; }
   .service { grid-template-columns: 1fr; }
   .service-meta { grid-column: 1; grid-row: auto; }
   .receipt div { grid-template-columns: 1fr; gap: 2px; }
+  .stats { grid-template-columns: 1fr; }
   .run li { grid-template-columns: 78px 1fr; padding: 12px 14px; }
-  .ribbon-wide { display: none; }
-  .ribbon-narrow { display: inline; }
   .devnote { font-size: 10px; letter-spacing: .06em; }
 }
 @media (prefers-reduced-motion: reduce) {

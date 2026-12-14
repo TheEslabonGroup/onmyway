@@ -44,7 +44,7 @@ export function Van() {
   return (
     <main id="main">
       <section className="hero">
-        <p className="kicker">{SHOP.name.toUpperCase()} · THE VAN BOARD</p>
+        <FitText as="p" className="kicker" max={12} min={9} rows={[`${SHOP.name.toUpperCase()} · NEXT TWO WEEKS`]} />
         <FitText
           as="h1"
           className="display"
@@ -63,9 +63,9 @@ export function Van() {
       )}
 
       <div className="stats" aria-live="polite">
-        <Stat value={plan ? minutes(weekSaved) : '…'} label="DRIVING SAVED BY ON THE WAY BOOKINGS, NEXT TWO WEEKS" strong />
-        <Stat value={plan ? String(booked) : '…'} label="NEW BOOKINGS, NEXT TWO WEEKS" />
-        <Stat value={plan ? minutes(week.reduce((s, w) => s + w.drive, 0)) : '…'} label="TOTAL DRIVING, DEPOT TO DEPOT" />
+        <Stat value={plan ? minutes(weekSaved) : '…'} label="DRIVING SAVED BY ROUTE BOOKINGS" strong />
+        <Stat value={plan ? String(booked) : '…'} label="NEW BOOKINGS IN TWO WEEKS" />
+        <Stat value={plan ? minutes(week.reduce((s, w) => s + w.drive, 0)) : '…'} label="DRIVING, DEPOT TO DEPOT" />
       </div>
 
       <div className="days days-van" role="tablist" aria-label="Day">
