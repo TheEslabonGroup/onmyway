@@ -126,7 +126,7 @@ button:disabled { cursor: not-allowed; }
 @keyframes halo { from { transform: scale(.7); opacity: .45; } to { transform: scale(1.5); opacity: 0; } }
 .pin-pick { cursor: pointer; }
 .pin-pick:hover .pin-dot { stroke: var(--route); }
-.pin-pick:focus-visible { outline: none; }
+.pin-pick:focus, .pin-pick:focus-visible { outline: none; }
 .pin-pick:focus-visible .pin-dot { stroke: var(--route); stroke-width: 7; }
 
 /* Steps */
