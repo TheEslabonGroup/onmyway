@@ -1,0 +1,21 @@
+name: keepalive
+# On the Amplify free plan, a backend nobody uses for 7 days is paused, and a paused
+# backend answers no requests until someone runs `aws amplifygen3 backend resume`.
+# Judging has quiet weeks between rounds, so read the public schedule every two days.
+on:
+  schedule:
+    - cron: '17 13 */2 * *'
+  workflow_dispatch:
+jobs:
+  ping:
+    if: ${{ !github.event.repository.private && vars.AMPLIFY_BACKEND_URL != '' }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Read the public schedule through the Data API
+        env:
+          URL: ${{ vars.AMPLIFY_BACKEND_URL }}
+          KEY: ${{ vars.AMPLIFY_BACKEND_PUBLISHABLE_KEY }}
+        run: |
+          code=$(curl -s -o body.json -w '%{http_code}' "$URL/rest/regulars?select=weekday&limit=1" -H "apikey: $KEY")
+          echo "status $code"; head -c 200 body.json; echo
+          test "$code" = 200
