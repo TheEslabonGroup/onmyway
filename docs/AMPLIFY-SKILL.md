@@ -3,7 +3,7 @@
 The contest asks for proof that the Amplify skill from the AWS Agent Toolkit was
 installed and used. This is the record, with the exact commands and their output.
 
-## 1. The skill was installed into the coding agent
+## 1. The skill was installed
 
 ```text
 $ aws --version
@@ -13,7 +13,7 @@ $ aws agent-toolkit add-skill --skill-name aws-amplify --agent claude-code --reg
   Installed aws-amplify (v3) to Claude Code — ~/.claude/skills.
 ```
 
-The app was built with an AI coding agent, Claude Code, with this skill installed. The output above is verbatim.
+The output above is verbatim.
 The skill's own `SKILL.md` reports `name: aws-amplify`, `version: 3`. A screenshot of
 the agent loading it sits beside this file as `skill-loaded.png` once captured.
 
